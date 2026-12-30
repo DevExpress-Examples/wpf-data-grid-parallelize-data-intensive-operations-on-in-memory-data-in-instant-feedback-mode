@@ -22,8 +22,8 @@ namespace PLinqDataSource {
             this.count = count;
         }
 
-        void GenerateOrders() {
-            orders = new List<OrderData>(count);
+        List<OrderData> GenerateOrders() {
+            List<OrderData> result = new List<OrderData>(count);
             Random rnd = new Random();
             int customersCount = Data.Customers.Count;
             int productsCount = Data.Products.Count;
@@ -36,14 +36,15 @@ namespace PLinqDataSource {
                 orderData.ProductName = product.Key;
                 orderData.Price = product.Value;
                 orderData.Quantity = rnd.Next(200) + 1;
-                orders.Add(orderData);
+                result.Add(orderData);
             }
+            return result;
         }
         public IList GetList() {
             if(orders == null) {
                 lock(Locker) {
                     if(orders == null) {
-                        GenerateOrders();
+                        orders = GenerateOrders();
                     }
                 }
             }

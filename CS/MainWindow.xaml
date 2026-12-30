@@ -29,6 +29,6 @@
         </dxg:GridControl>
     </Grid>
     <dxmvvm:Interaction.Behaviors>
-        <dxmvvm:EventToCommand EventName="Closed" Command="{Binding ElementName=pLinqInstantItemsSource, Path=DisposeCommand}" />
+        <dxmvvm:EventToCommand EventName="Closed" Command="{Binding ElementName=pLinqInstantDataSource, Path=DisposeCommand}" />
     </dxmvvm:Interaction.Behaviors>
 </Window>
