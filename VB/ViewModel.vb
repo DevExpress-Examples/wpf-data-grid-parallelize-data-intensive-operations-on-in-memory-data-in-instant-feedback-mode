@@ -27,8 +27,8 @@ Namespace PLinqDataSource
             Me.count = count
         End Sub
 
-        Private Sub GenerateOrders()
-            orders = New List(Of OrderData)(count)
+        Private Function GenerateOrders() As List(Of OrderData)
+            Dim result As List(Of OrderData) = New List(Of OrderData)(count)
             Dim rnd As Random = New Random()
             Dim customersCount As Integer = Customers.Count
             Dim productsCount As Integer = Products.Count
@@ -41,15 +41,17 @@ Namespace PLinqDataSource
                 orderData.ProductName = product.Key
                 orderData.Price = product.Value
                 orderData.Quantity = rnd.Next(200) + 1
-                orders.Add(orderData)
+                result.Add(orderData)
             Next
-        End Sub
+
+            Return result
+        End Function
 
         Public Function GetList() As IList Implements IListSource.GetList
             If orders Is Nothing Then
                 SyncLock Locker
                     If orders Is Nothing Then
-                        GenerateOrders()
+                        orders = GenerateOrders()
                     End If
 
                 End SyncLock
